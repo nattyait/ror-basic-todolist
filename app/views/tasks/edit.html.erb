@@ -1,0 +1,6 @@
+<%= form_with model: @task, url: task_path(@task), local: true do |form| %>
+  <%= form.text_field :title %>
+  <%= form.text_area :description %>
+  <%= form.check_box :completed %>
+  <%= form.submit "Update Task" %>
+<% end %>

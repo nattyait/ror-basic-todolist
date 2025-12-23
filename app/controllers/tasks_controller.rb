@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: [:update, :destroy]
+  before_action :set_task, only: [:edit, :update, :destroy]
   def index
     @tasks = Task.all.order(created_at: :desc)
     @task = Task.new
@@ -18,8 +18,11 @@ class TasksController < ApplicationController
     if @task.update(task_params)
       redirect_to tasks_path, notice: "Task updated successfully"
     else
-      redirect_to tasks_path, alert: "Task update failed"
+      render :edit
     end
+  end
+
+  def edit
   end
 
   def destroy

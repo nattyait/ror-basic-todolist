@@ -1,6 +1,7 @@
 <%= form_with model: @task, url: tasks_path, local: true do |form| %>
   <%= form.text_field :title %>
   <%= form.text_area :description %>
+  <%= form.check_box :completed %>
   <%= form.submit "Create Task" %>
 <% end %>
 
@@ -8,5 +9,6 @@
   <%= task.title %>
   <%= task.description %>
   <%= task.completed %>
+  <%= link_to "Edit", edit_task_path(task) %>
   <%= link_to "Delete", task_path(task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
 <% end %>
